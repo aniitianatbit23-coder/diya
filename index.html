@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Diya deepfake lamp</title>
+<meta name="claude:search" content="Diya turns a screen into a lamp with a secret flicker that every camera records. A person films themselves under it, or checks a video file, and the page shows whether the light pattern is complete, where a piece was cut, which area does not match, and when it was filmed. Bright marigold page with a cartoon speaker. Also called a light watermark, video signature or deepfake checker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Yatra+One&display=swap">
+<style>
+/* A matchbox label: flat marigold, deep plum ink, and the two colours the lamp really moves between: yellow and blue. */
+:root{color-scheme:light dark;--field:light-dark(#ffc226,#2b0d33);--ray:light-dark(#ffb70a,#34123d);--ink:light-dark(#2b0b36,#ffe9b0);--panel:light-dark(#fff,#3c1a47);--soft:light-dark(#fff0c2,#4a2456);--line:light-dark(#2b0b36,#8d5f97);--pink:light-dark(#c90057,#ff6aa5);--good:light-dark(#0b6b45,#7fe0ac);--band:#2b0b36;--sent-b:#4f74ff;--sent-y:#ffe45c;--btn:light-dark(#2b0b36,#ffc226);--btn-ink:light-dark(#ffd766,#2b0b36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--field);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+h1,h2{font-family:"Yatra One",Mukta,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,56px)}h2{font-size:clamp(29px,3.6vw,40px)}h3{font-size:20px;line-height:1.25;margin:0;font-weight:800}
+p{margin:0;max-width:66ch}a{color:inherit}canvas{display:block;max-width:100%}[hidden]{display:none!important}
+.band{padding:clamp(34px,5vw,68px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+button,.btn,select,input{font:inherit;color:inherit}button,.btn{cursor:pointer;min-height:46px;padding:8px 20px;border-radius:9px;border:2px solid var(--line);background:none;font-weight:800;line-height:1.2;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.main{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--sent-b);outline-offset:3px}
+.seg{display:flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:9px;overflow:hidden;width:fit-content;max-width:100%}.seg button{border:0;border-radius:0;flex:1 1 auto;min-height:44px;padding:6px 14px;font-weight:600}.seg button[aria-pressed=true]{background:var(--btn);color:var(--btn-ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+claude-header{display:flex;align-items:center;gap:6px 22px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font:400 29px/1 "Yatra One",Mukta,serif;text-decoration:none;margin-inline-end:auto}.logo svg{width:36px;height:36px}.logo i{font-style:normal;font-size:20px;opacity:.75}
+claude-header nav{display:flex;gap:20px;font-weight:600}claude-header nav a{text-decoration-thickness:2px;text-underline-offset:5px;padding:9px 0}
+</style>
+<claude-header>
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3C26 11 27 15 27 18a7 7 0 0 1-14 0C13 15 14 11 20 3z" fill="#fff"/><path d="M20 11c3 4 3.500 6 3.500 8a3.500 3.500 0 0 1-7 0c0-2 .5-4 3.500-8z" fill="#c90057"/><path d="M2 25C8 29 32 29 38 25C36 34 29 38 20 38S4 34 2 25z" fill="currentColor"/></svg>Diya <i lang="hi">दीया</i></a>
+  <nav><a href="#use">Use it</a><a href="#tested">Tests</a><a href="#limits">Limits</a></nav>
+</claude-header>
+
+<style>
+#top{position:relative;isolation:isolate;padding-top:clamp(14px,2.4vw,34px);padding-bottom:0;overflow:hidden}
+#top::before{content:"";position:absolute;z-index:-1;left:50%;top:-60vmax;width:200vmax;height:200vmax;margin-left:-60vmax;background:repeating-conic-gradient(var(--ray) 0 6deg,transparent 0 12deg)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,60px);align-items:center}
+.hero p{font-size:19px;margin-top:16px;max-width:34em}.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.hero small{display:block;font-size:15px;margin-top:16px}
+.phone{position:relative;width:min(100%,322px);margin:auto;border:9px solid var(--band);border-bottom:0;border-radius:30px 30px 0 0;overflow:hidden;background:#1d5560}
+.phone canvas{width:100%;height:auto;aspect-ratio:432/600}.rec{position:absolute;top:10px;left:12px;color:#fff;background:#2b0b36cc;border-radius:6px;padding:1px 9px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.rec::before{content:"";display:inline-block;width:9px;height:9px;border-radius:9px;background:#ff4a5d;margin-inline-end:7px}
+.tag{position:absolute;left:12px;right:12px;bottom:12px;text-align:center;background:#2b0b36e6;color:#fff;border-radius:8px;padding:5px 10px;font-weight:600;font-size:15px;line-height:1.3}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.phone{width:min(74%,290px)}#proof .seg{width:100%;flex-wrap:nowrap}#proof .seg button{padding:6px 5px;font-size:15px}}
+</style>
+<section class="band" id="top"><div class="in hero">
+  <div>
+    <h1>A light that catches fake videos</h1>
+    <p>Your screen becomes a lamp with a secret flicker. You barely see it, but every camera records it on your face. Later, Diya looks for it in the video. If someone cut the video or changed the face, the flicker is broken.</p>
+    <div class="go"><a class="btn main" href="#use">Try it on my face</a><button id="exampleTop">Check the example</button></div>
+    <small>Free, nothing to install. Your video never leaves this device.</small>
+  </div>
+  <div class="phone"><canvas id="scene" width="432" height="600" role="img" aria-label="Cartoon of a woman talking to the camera, lit by a lamp that shifts between yellow and blue"></canvas><span class="rec" id="sceneTime">0:00</span><span class="tag" id="sceneTag">Light shown much stronger than real</span></div>
+</div></section>
+
+<style>
+#proof{background:var(--band);color:#fff;padding-block:22px 28px}#proof .in{display:grid;gap:14px}
+.top{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}#proof .seg{border-color:#fff}#proof .seg button[aria-pressed=true]{background:#ffc226;color:#2b0b36}
+#sceneSays{font-size:20px;font-weight:800;line-height:1.3;flex:1 1 320px}
+.rows{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;align-items:center;font-weight:600;font-size:15px}
+.steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;height:28px}.steps i{border-radius:3px;background:var(--sent-y)}.steps .b{background:var(--sent-b)}.steps .x{background:none;border:2px dashed #ff6aa5}.steps .n{background:#75607c}.steps .on{outline:3px solid #fff;outline-offset:1px}
+</style>
+<section class="band" id="proof"><div class="in">
+  <div class="top"><div class="seg" role="group" aria-label="What happened to the video"><button data-case="real" aria-pressed="true">Real video</button><button data-case="cut" aria-pressed="false">Part cut out</button><button data-case="face" aria-pressed="false">Face changed</button></div><div id="sceneSays" aria-live="polite">Every step matches. This video is real.</div></div>
+  <div class="rows"><span>Lamp sent</span><div class="steps" id="rowLamp"></div><span id="rowAName">Video shows</span><div class="steps" id="rowA"></div><span id="rowBName" hidden>Face shows</span><div class="steps" id="rowB" hidden></div></div>
+</div></section>
+
+<style>
+#use{background:var(--soft)}#use>.in{display:grid;gap:26px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:13px;align-content:start}
+.card p{font-size:16px}.card label{font-weight:600;font-size:15px;display:grid;gap:5px}select,input[type=text]{min-height:46px;border:2px solid var(--line);border-radius:9px;background:var(--panel);padding:6px 12px;width:100%;font-size:16px}
+.card .main{width:100%}.drop{border:2px dashed var(--line);border-radius:9px;padding:16px 12px;text-align:center;font-weight:600;cursor:pointer;display:block!important;font-size:16px!important}.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop:focus-within{outline:3px solid var(--sent-b);outline-offset:3px}.drop.over{background:var(--soft)}
+.note{font-size:15px;border-radius:9px;background:var(--soft);padding:9px 12px}
+.code{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;border-top:2px solid var(--line);padding-top:20px}.code b{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:.03em;white-space:nowrap}.code p{flex:1 1 300px;font-size:16px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards .card:last-child{grid-column:1/-1}}
+@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="use"><div class="in">
+  <h2>Use it</h2>
+  <div class="cards">
+    <div class="card"><h3>Film yourself now</h3><p>Sit about one arm away from this screen and dim the room lights. The screen turns into the lamp and your camera films you for 30 seconds. Talk and move normally.</p>
+      <label for="strength">Lamp strength<select id="strength"><option value="soft">Soft, hardest to notice</option><option value="normal" selected>Normal</option><option value="strong">Strong, for bright rooms</option></select></label>
+      <button class="main" id="start">Start 30-second test</button><p class="note" id="tryNote" hidden></p></div>
+    <div class="card"><h3>Film with another phone</h3><p>Turn on the lamp here, then film yourself with any phone or camera for 30 seconds or more. Move that video to this device and check it.</p>
+      <button id="lampOnly">Turn on the lamp</button><p class="note">Harder test: send the video to yourself on WhatsApp first, then check that copy.</p></div>
+    <div class="card"><h3>Check a video</h3>
+      <label class="drop" id="drop" for="file"><span id="fileName">Choose or drop a video</span><input type="file" id="file" accept="video/*"></label>
+      <label for="codeIn">Lamp code it was filmed with<input type="text" id="codeIn" autocomplete="off" spellcheck="false" autocapitalize="characters"></label>
+      <label for="range">When could it have been filmed?<select id="range"><option value="1">In the last 24 hours</option><option value="7">In the last 7 days</option><option value="30">In the last 30 days (slow)</option></select></label>
+      <button class="main" id="checkBtn" disabled>Check this video</button><p class="note" id="fileNote" hidden></p></div>
+  </div>
+  <div class="code"><div>Your lamp code<br><b id="code">&nbsp;</b></div><button id="copyCode">Copy</button><button id="newCode">Make a new one</button><p id="codeNote">This code makes your light different from everyone else's. Keep it secret, and write it down: you need it to check your videos on another device.</p></div>
+</div></section>
+
+<style>
+#result{background:var(--panel)}#result>.in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+.stage{position:relative;background:#160719;border-radius:14px;overflow:hidden;display:grid;place-items:center;min-height:220px}.stage canvas{width:auto;height:auto;max-height:min(66vh,560px);cursor:crosshair}
+.busy{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:#160719d9;color:#fff;text-align:center;padding:20px;font-weight:600}.busy progress{width:min(260px,70vw);accent-color:#ffc226}
+.see{margin-top:12px}.hint{font-size:15px;margin-top:10px}
+#verdict{font-size:clamp(27px,3.2vw,36px)}#verdict.bad{color:var(--pink)}#verdict.good{color:var(--good)}
+.when{font-size:clamp(22px,2.6vw,29px);font-weight:800;line-height:1.2;margin-top:14px}.why{margin-top:10px}.why li{margin-top:6px}.why ul{margin:8px 0 0;padding-inline-start:20px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 20px;margin:20px 0 0;padding:16px 0;border-block:2px solid var(--line)}.facts div{line-height:1.25}.facts dt{font-size:15px}.facts dd{margin:0;font-size:23px;font-weight:800}
+#strip{width:100%;height:92px;border-radius:9px;background:var(--band);margin-top:18px}
+.fool{margin-top:22px;display:grid;gap:10px}.fool div{display:flex;flex-wrap:wrap;gap:9px}.fool button{font-weight:600;min-height:44px;padding:6px 14px;justify-self:start}.fool button[aria-pressed=true]{background:var(--btn);color:var(--btn-ink)}
+@media(max-width:760px){#result>.in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="result" hidden><div class="in">
+  <div><div class="stage"><canvas id="replay" width="480" height="270"></canvas><div class="busy" id="busy" hidden><span id="busyText"></span><progress id="busyBar" max="1" value="0"></progress></div></div>
+    <div class="seg see" role="group" aria-label="What to show on the video"><button data-view="light" aria-pressed="true">Where the light is</button><button data-view="hidden" aria-pressed="false">Hidden flicker</button><button data-view="plain" aria-pressed="false">Plain video</button></div>
+    <p class="hint" id="probe">Tap any spot on the picture to ask if the lamp's light is there.</p></div>
+  <div><h2 id="verdict" aria-live="polite"></h2><div class="when" id="when"></div><div class="why" id="why"></div>
+    <canvas id="strip" role="img" aria-label="Two rows of coloured steps: what the lamp sent and what the video shows"></canvas>
+    <dl class="facts" id="facts"></dl>
+    <div class="fool" id="fool"><h3>Now try to fool it</h3><div><button data-fool="none">The original</button><button data-fool="cut">Cut out 4 seconds</button><button data-fool="swap">Paste over the face</button><button data-fool="speed">Play it 1.5 times faster</button><button data-fool="code">Use a wrong lamp code</button></div><button id="save" hidden>Save my clip</button><p class="hint" id="foolNote"></p></div><p class="hint" id="soundNote" hidden>Diya checks the picture only, never the sound.</p></div>
+</div></section>
+
+<style>
+#tested .in{display:grid;gap:24px}.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px 44px}.lab div{display:grid;gap:6px;align-content:start}.lab b{font-size:clamp(34px,4.4vw,48px);line-height:1;font-weight:800}.lab p{font-size:16px}.bar{height:14px;border:2px solid var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+</style>
+<section class="band" id="tested"><div class="in">
+  <h2>What happened when we tried to break it</h2>
+  <div class="lab" id="lab"></div>
+  <p>These tests used a simulated lamp shining on real footage of people, with camera noise, auto white balance and video compression added. The changed faces were the same faces with the lamp's light removed. Real rooms, real WhatsApp and real deepfake tools have not been measured yet. Your own 30-second test is the first.</p>
+</div></section>
+
+<style>
+#limits{background:var(--band);color:#fff}#limits .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:20px 50px}#limits ul{margin:0;padding:0;list-style:none;display:grid;gap:15px}#limits li{border-top:2px solid #8d5f97;padding-top:13px;max-width:62ch}
+footer{background:var(--band);color:#fff;padding:0 max(5vw,16px) 40px;font-size:15px}footer .in{border-top:2px solid #8d5f97;padding-top:16px}
+@media(max-width:720px){#limits .in{grid-template-columns:minmax(0,1fr)}}
+#lamp{position:fixed;inset:0;z-index:50;background:#f6efce;color:#2b0b36;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:18px;text-align:center}
+#lamp .eye{position:relative;width:min(30vw,170px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid #2b0b36;background:#2b0b36}#lamp video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#lamp strong{font-size:clamp(20px,3vw,28px);line-height:1.25;display:block}#lampBig{font:400 clamp(70px,16vw,170px)/1 "Yatra One",Mukta,serif;align-self:center;font-variant-numeric:tabular-nums}#lampSmall{align-self:center;font-size:18px;max-width:34em}
+#lamp .foot{display:grid;gap:12px;justify-items:center;width:min(100%,440px)}#lamp button{border-color:#2b0b36}#meter{width:100%;height:16px;border:2px solid #2b0b36;border-radius:5px;overflow:hidden}#meter i{display:block;height:100%;width:0;background:#2b0b36;transition:width .5s}
+</style>
+<section class="band" id="limits"><div class="in">
+  <h2>What it cannot do</h2>
+  <ul>
+    <li><b>It only knows videos filmed under your lamp.</b> No light found does not mean a video is fake.</li>
+    <li><b>It protects the picture, not the voice.</b> If someone keeps your video and changes only the sound, Diya will not notice.</li>
+    <li><b>It works indoors and close to the screen.</b> Sunlight and strong tube lights can drown the lamp.</li>
+    <li><b>A face tool that keeps the lamp's light can pass.</b> If the new face still carries more than about half of it, Diya sees nothing wrong.</li>
+    <li><b>A skilled attacker can copy the light.</b> Someone who knows this trick and has your original video could paint the same flicker onto a fake. It makes faking harder, not impossible.</li>
+    <li><b>Do not use it as the only proof</b> in a court, police or money matter.</li>
+  </ul>
+</div></section>
+<footer><div class="in">The idea of hiding a code in light comes from Cornell University's "Noise-Coded Illumination" research (2025). Diya is a separate, from-scratch version that needs only a screen. The lamp changes colour, not brightness, and never flips back and forth more than 2.5 times a second.</div></footer>
+
+<div id="lamp" role="dialog" aria-label="Lamp is on" hidden>
+  <div class="eye" id="eye"><video id="cam" muted playsinline></video></div>
+  <div style="display:grid;align-content:center;justify-items:center;gap:8px"><div id="lampBig"></div><div id="lampSmall"></div></div>
+  <div class="foot"><strong id="lampSays"></strong><div id="meter" hidden><i></i></div><button id="lampOff">Turn off the lamp</button></div>
+</div>
+
+<script src="diya-core.js"></script>
+<script src="face-finder.js"></script>
+<script src="face-data.js"></script>
+<script src="lab-results.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

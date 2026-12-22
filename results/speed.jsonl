@@ -1,0 +1,10 @@
+{"s":0.5,"clip":"woman","verdict":"changed","z":13.02,"luck":5.066257114992784e-31,"cuts":[],"holes":[],"parts":[[0,79.9,true]],"speed":0.5}
+{"s":0.5,"clip":"man","verdict":"changed","z":13.18,"luck":6.475019618981843e-32,"cuts":[],"holes":[],"parts":[[0,79.9,true]],"speed":0.5}
+{"s":0.75,"clip":"woman","verdict":"changed","z":12.87,"luck":3.7736088074044576e-30,"cuts":[],"holes":[],"parts":[[0,53.3,true]],"speed":0.75}
+{"s":0.75,"clip":"man","verdict":"changed","z":13.26,"luck":2.046612053955772e-32,"cuts":[],"holes":[],"parts":[[0,53.3,true]],"speed":0.75}
+{"s":1.25,"clip":"woman","verdict":"changed","z":12.84,"luck":5.22722487840367e-30,"cuts":[],"holes":[],"parts":[[0,32,true]],"speed":1.25}
+{"s":1.25,"clip":"man","verdict":"changed","z":13.14,"luck":1.0296030690465886e-31,"cuts":[],"holes":[],"parts":[[0,32,true]],"speed":1.25}
+{"s":1.5,"clip":"woman","verdict":"changed","z":13.01,"luck":5.998263885563988e-31,"cuts":[],"holes":[],"parts":[[0,26.6,true]],"speed":1.5}
+{"s":1.5,"clip":"man","verdict":"changed","z":13.11,"luck":1.4841216559022024e-31,"cuts":[],"holes":[],"parts":[[0,26.6,true]],"speed":1.5}
+{"s":2,"clip":"woman","verdict":"changed","z":12.87,"luck":3.734799944154377e-30,"cuts":[],"holes":[],"parts":[[0,19.9,true]],"speed":2}
+{"s":2,"clip":"man","verdict":"changed","z":12.89,"luck":2.824924743131311e-30,"cuts":[],"holes":[],"parts":[[0,19.9,true]],"speed":2}
