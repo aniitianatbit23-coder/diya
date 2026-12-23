@@ -190,7 +190,12 @@
     const stopped = lamp.stopped; lampOff();
     if (stopped && clip.seconds < 15) return tryNote("Stopped early. The test needs about 20 seconds.");
     recorded = chunks.length ? new Blob(chunks, { type: chunks[0].type || "video/webm" }) : null;
-    await judge(clip, { code, kind: "try", range: { from: clock() - DAY, to: clock() } });
+    let film2 = clip;
+    if (recorded && clip.frames.length < 12 * clip.seconds) { // too few live pictures: read them from the recording instead
+      const url = URL.createObjectURL(recorded); open(); progress("Reading the recording…", 0);
+      try { film2 = await readVideo(url); } catch { film2 = clip; } URL.revokeObjectURL(url);
+    }
+    await judge(film2, { code, kind: "try", range: { from: clock() - DAY, to: clock() } });
   };
 
   /* ---------- Checking a file ---------- */
@@ -201,23 +206,37 @@
   $("drop").ondrop = (e) => { e.preventDefault(); $("drop").classList.remove("over"); if (e.dataTransfer.files[0]) pick(e.dataTransfer.files[0]); };
   const fileNote = (t) => { $("fileNote").hidden = false; $("fileNote").textContent = t; };
 
+  /** Browsers show fewer pictures when a window is hidden or busy. Diya needs at least 12 a second. */
+  const enough = (clip, seconds) => clip.seconds > 0.9 * seconds - 0.5 && clip.frames.length >= 12 * clip.seconds;
+  /** Slow but sure: jumps to every moment of the video and waits for its picture. */
+  async function stepThrough(v, end) {
+    v.pause(); const clip = new Clip(v.videoWidth, v.videoHeight), big = $("replay"); size(clip);
+    for (let t = 0.01; t < end - 0.03; t += 1 / 16) {
+      await new Promise((ok) => { const late = setTimeout(ok, 1500); v.onseeked = () => { clearTimeout(late); ok(); }; v.currentTime = t; });
+      clip.add(v, v.currentTime); big.getContext("2d").drawImage(clip.canvas, 0, 0, big.width, big.height); progress("Reading the video slowly and carefully…", t / end);
+    }
+    v.onseeked = null; return clip;
+  }
+
   async function readVideo(url) {
     const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto"; v.src = url;
     v.style.cssText = "position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none"; document.body.append(v);
     try {
       await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = () => no(new Error("format")); setTimeout(() => no(new Error("slow")), 25000); });
+      if (!isFinite(v.duration)) { v.currentTime = 1e7; await Promise.race([new Promise((ok) => (v.ondurationchange = () => isFinite(v.duration) && ok())), wait(3000)]); v.currentTime = 0; await wait(150); } // recordings straight from the camera
       const len = isFinite(v.duration) ? v.duration : MAX_SECONDS, end = Math.min(len, MAX_SECONDS), clip = new Clip(v.videoWidth, v.videoHeight), big = $("replay");
-      size(clip); let alive = performance.now();
+      size(clip); let alive = performance.now(), over = false;
       await new Promise((done, no) => {
         const step = (now, meta) => {
-          alive = performance.now(); const t = meta ? meta.mediaTime : v.currentTime; clip.add(v, t);
+          if (over) return; alive = performance.now(); const t = meta ? meta.mediaTime : v.currentTime; clip.add(v, t);
           big.getContext("2d").drawImage(clip.canvas, 0, 0, big.width, big.height); progress("Reading the video…", t / end);
           if (t >= end - 0.02 || v.ended) return done(); eachFrame(v, step);
         };
-        const dog = setInterval(() => { if (performance.now() - alive > 9000) { clearInterval(dog); clip.seconds > 6 ? done() : no(new Error("slow")); } }, 1000);
+        const dog = setInterval(() => { if (performance.now() - alive > 6000 || (v.currentTime > 4 && clip.frames.length < 5 * v.currentTime)) { clearInterval(dog); done(); } }, 1000);
         v.onended = () => { clearInterval(dog); done(); }; v.playbackRate = 2; eachFrame(v, step); v.play().catch(no);
       });
-      clip.partOf = len > MAX_SECONDS + 1 ? len : 0; return clip;
+      over = true; const good = enough(clip, end) ? clip : await stepThrough(v, end);
+      good.partOf = len > MAX_SECONDS + 1 ? len : 0; return good;
     } finally { v.pause(); v.remove(); v.removeAttribute("src"); v.load(); }
   }
   async function checkUrl(url, ctx, note) {
@@ -293,7 +312,8 @@
       why.push(trick && trick.code ? "A different lamp code makes a completely different flicker, so nobody can pass off their lamp as yours." : ctx.kind === "try" ? "The lamp was too weak on you. Dim the room, turn the screen brightness to full, come closer, or choose “Strong”, and try again." : "Either it was not filmed under this lamp, the light was too weak, or the lamp code or date range is wrong. This does not prove the video is fake.");
     }
     if (r.verdict === "none" && !(trick && trick.code) && r.seconds < 19) why.push(`This clip is only ${Math.round(r.seconds)} seconds long. Diya usually needs 20 seconds or more to be sure.`);
-    if (r.verdict === "short") { say("Too short to check"); why.push("Diya usually needs 20 seconds or more to be sure. 30 is best."); }
+    if (r.verdict === "short" && r.seconds > 15) { say("The browser skipped too much"); why.push("Too few pictures came through. Keep this window open and in front, close heavy apps, and try again."); }
+    else if (r.verdict === "short") { say("Too short to check"); why.push("Diya usually needs 20 seconds or more to be sure. 30 is best."); }
     if (view.original.partOf && !trick) why.push(`Only the first ${MAX_SECONDS} seconds were checked.`);
     const box = $("why"); box.textContent = "";
     if (why.length === 1) box.append(Object.assign(document.createElement("p"), { textContent: why[0] }));
