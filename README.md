@@ -12,7 +12,9 @@ Most deepfake tools study a video and guess whether it looks fake, and they fall
 
 ## Try it
 
-Open `index.html` through any web server (cameras need `https://` or `localhost`):
+**Live app:** https://aniitianatbit23-coder.github.io/diya/
+
+Or run it yourself through any web server (cameras need `https://` or `localhost`):
 
 ```
 python3 -m http.server 8000      # then open http://localhost:8000
@@ -81,6 +83,7 @@ None yet. To add one, film with the app and note: device, distance, room light, 
 | `diya-core.js` | All the maths: pattern, lamp, measuring, search, cuts, face check |
 | `face-finder.js`, `facefinder.bin`, `face-data.js` | Finds and follows the face |
 | `app.js`, `index.html`, `scene.js` | The page |
+| `streamlit_app.py` | Opens the page on Streamlit |
 | `tests/` | `node --test tests/core.test.js` (no footage needed) |
 | `lab/` | The experiments. They need ffmpeg, gcc and the footage below |
 
